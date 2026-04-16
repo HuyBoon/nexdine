@@ -1,0 +1,20 @@
+#!/bin/sh
+
+BRANCH=$(git rev-parse --abbrev-ref HEAD)
+
+if [ "$BRANCH" = "main" ] || [ "$BRANCH" = "develop" ]; then
+    echo "❌ Error: Direct commits to '$BRANCH' are not allowed."
+    echo "👉 Please create a new branch (e.g., feat/your-feature) to commit your changes."
+    exit 1
+fi
+
+case "$BRANCH" in
+  feat/*|fix/*|hotfix/*|chore/*|docs/*|test/*|refactor/*)
+    # Valid branch prefixes
+    ;;
+  *)
+    echo "❌ Error: Branch name '$BRANCH' violates the naming rules."
+    echo "👉 Branches must start with a valid prefix: feat/, fix/, hotfix/, chore/, docs/, test/, or refactor/."
+    exit 1
+    ;;
+esac
